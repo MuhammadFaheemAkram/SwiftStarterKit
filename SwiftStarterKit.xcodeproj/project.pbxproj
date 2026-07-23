@@ -8,6 +8,7 @@
 
 /* Begin PBXFileReference section */
 		528CB7193012CA5900E06F7F /* SwiftStarterKit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwiftStarterKit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7A1CAFE000000000000AA02 /* SwiftStarterKitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SwiftStarterKitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +17,22 @@
 			path = SwiftStarterKit;
 			sourceTree = "<group>";
 		};
+		E7A1CAFE000000000000AA03 /* SwiftStarterKitTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SwiftStarterKitTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		528CB7163012CA5900E06F7F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E7A1CAFE000000000000AA05 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +46,7 @@
 			isa = PBXGroup;
 			children = (
 				528CB71B3012CA5900E06F7F /* SwiftStarterKit */,
+				E7A1CAFE000000000000AA03 /* SwiftStarterKitTests */,
 				528CB71A3012CA5900E06F7F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +55,7 @@
 			isa = PBXGroup;
 			children = (
 				528CB7193012CA5900E06F7F /* SwiftStarterKit.app */,
+				E7A1CAFE000000000000AA02 /* SwiftStarterKitTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +85,29 @@
 			productReference = 528CB7193012CA5900E06F7F /* SwiftStarterKit.app */;
 			productType = "com.apple.product-type.application";
 		};
+		E7A1CAFE000000000000AA01 /* SwiftStarterKitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E7A1CAFE000000000000AA07 /* Build configuration list for PBXNativeTarget "SwiftStarterKitTests" */;
+			buildPhases = (
+				E7A1CAFE000000000000AA04 /* Sources */,
+				E7A1CAFE000000000000AA05 /* Frameworks */,
+				E7A1CAFE000000000000AA06 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E7A1CAFE000000000000AA0A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E7A1CAFE000000000000AA03 /* SwiftStarterKitTests */,
+			);
+			name = SwiftStarterKitTests;
+			packageProductDependencies = (
+			);
+			productName = SwiftStarterKitTests;
+			productReference = E7A1CAFE000000000000AA02 /* SwiftStarterKitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +120,10 @@
 				TargetAttributes = {
 					528CB7183012CA5900E06F7F = {
 						CreatedOnToolsVersion = 26.6;
+					};
+					E7A1CAFE000000000000AA01 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 528CB7183012CA5900E06F7F;
 					};
 				};
 			};
@@ -100,12 +142,20 @@
 			projectRoot = "";
 			targets = (
 				528CB7183012CA5900E06F7F /* SwiftStarterKit */,
+				E7A1CAFE000000000000AA01 /* SwiftStarterKitTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		528CB7173012CA5900E06F7F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E7A1CAFE000000000000AA06 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +172,32 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E7A1CAFE000000000000AA04 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXContainerItemProxy section */
+		E7A1CAFE000000000000AA0B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 528CB7113012CA5900E06F7F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 528CB7183012CA5900E06F7F;
+			remoteInfo = SwiftStarterKit;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		E7A1CAFE000000000000AA0A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 528CB7183012CA5900E06F7F /* SwiftStarterKit */;
+			targetProxy = E7A1CAFE000000000000AA0B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		528CB7223012CA5A00E06F7F /* Debug */ = {
@@ -306,6 +381,48 @@
 			};
 			name = Release;
 		};
+		E7A1CAFE000000000000AA08 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = BitFuse.SwiftStarterKitTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SwiftStarterKit.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SwiftStarterKit";
+			};
+			name = Debug;
+		};
+		E7A1CAFE000000000000AA09 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = BitFuse.SwiftStarterKitTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SwiftStarterKit.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SwiftStarterKit";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -323,6 +440,15 @@
 			buildConfigurations = (
 				528CB7253012CA5A00E06F7F /* Debug */,
 				528CB7263012CA5A00E06F7F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E7A1CAFE000000000000AA07 /* Build configuration list for PBXNativeTarget "SwiftStarterKitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E7A1CAFE000000000000AA08 /* Debug */,
+				E7A1CAFE000000000000AA09 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

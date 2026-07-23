@@ -126,18 +126,25 @@ Because the app depends only on the `TaskRepository` protocol and domain models 
 
 ## Testing
 
-Swift Testing with protocol-based fakes, with example tests at each layer (use cases, view models, the SwiftData store using an in-memory container, and the settings repository). Added from Phase 2 onward.
+Swift Testing with protocol-based fakes. The suite (**19 tests across 5 suites**) covers the SwiftData store (in-memory container), the task and settings repositories, the use cases (via a protocol fake), and the mappers. View-model tests are added alongside each feature.
+
+Run the tests in Xcode with **Cmd+U**, or from the command line:
+
+```bash
+xcodebuild test -scheme SwiftStarterKit -destination 'platform=iOS Simulator,name=iPhone 17'
+```
 
 ## Documentation
 
 Learning-oriented docs live in [`docs/`](docs/): a `PHASE_X_SUMMARY.md` per phase, plus `ARCHITECTURE.md`, `TESTING.md`, `TEMPLATE_USAGE.md`, `LEARNING_NOTES.md`, and `INTERVIEW_NOTES.md` (finalized in Phase 6).
 
 - [Phase 1 Summary](docs/PHASE_1_SUMMARY.md)
+- [Phase 2 Summary](docs/PHASE_2_SUMMARY.md)
 
 ## Build Status (by phase)
 
 - [x] **Phase 1 — Foundation:** project config, folder structure, design system, DI, navigation, TabView shell.
-- [ ] Phase 2 — Core data layer + repositories
+- [x] **Phase 2 — Core data layer + repositories:** DTOs/domain/mappers, fake API, SwiftData store, repositories, use cases, DI wiring, and a 19-test suite.
 - [ ] Phase 3 — Tasks feature (list)
 - [ ] Phase 4 — Create/Edit + Detail
 - [ ] Phase 5 — Settings

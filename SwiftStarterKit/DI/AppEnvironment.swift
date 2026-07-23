@@ -5,29 +5,58 @@
 //  Created by BitFuse on 24/07/2026.
 //
 
+import Foundation
 import Observation
 
 /// Composition root — the single place that constructs and wires the app's dependencies
-/// (services, repositories, stores) and hands each feature the collaborators it needs.
-/// Features receive it through the SwiftUI environment and use it to build their view
-/// models, so no view has to know how a dependency is created.
-///
-/// Phase 1 establishes the shape and injection. Later phases add the SwiftData
-/// `ModelContainer`, the fake/real services, the repositories, and per-feature
-/// view-model factories. Because everything is created here, swapping a fake service
-/// for a real one is a one-line change in `live()`.
+/// and hands features the collaborators they need. Features receive it through the
+/// SwiftUI environment and use it to build their view models, so no view knows how a
+/// dependency is created. Swapping a fake service for a real one is a one-line change in
+/// `live()`.
 @Observable
 final class AppEnvironment {
+    let taskRepository: any TaskRepository
+    let settingsRepository: any SettingsRepository
 
-    private init() {}
-
-    /// The composition used by the running app.
-    static func live() -> AppEnvironment {
-        AppEnvironment()
+    private init(
+        taskRepository: any TaskRepository,
+        settingsRepository: any SettingsRepository
+    ) {
+        self.taskRepository = taskRepository
+        self.settingsRepository = settingsRepository
     }
 
-    /// A lightweight composition for SwiftUI previews and tests (fakes / in-memory data).
+    /// The composition used by the running app: on-disk SwiftData + the fake service.
+    @MainActor
+    static func live() -> AppEnvironment {
+        let container = ModelContainerFactory.live()
+        let taskStore = TaskStore(modelContainer: container)
+        let taskRepository = TaskRepositoryImpl(service: FakeTaskService(), store: taskStore)
+
+        let settingsStore = SettingsStore()
+        let settingsRepository = SettingsRepositoryImpl(store: settingsStore)
+
+        return AppEnvironment(
+            taskRepository: taskRepository,
+            settingsRepository: settingsRepository
+        )
+    }
+
+    /// A lightweight composition for SwiftUI previews and tests: in-memory SwiftData and
+    /// an isolated `UserDefaults` suite, so nothing touches real app data.
+    @MainActor
     static func preview() -> AppEnvironment {
-        AppEnvironment()
+        let container = ModelContainerFactory.inMemory()
+        let taskStore = TaskStore(modelContainer: container)
+        let taskRepository = TaskRepositoryImpl(service: FakeTaskService(), store: taskStore)
+
+        let previewDefaults = UserDefaults(suiteName: "SwiftStarterKit.preview") ?? .standard
+        let settingsStore = SettingsStore(defaults: previewDefaults)
+        let settingsRepository = SettingsRepositoryImpl(store: settingsStore)
+
+        return AppEnvironment(
+            taskRepository: taskRepository,
+            settingsRepository: settingsRepository
+        )
     }
 }

@@ -2,9 +2,14 @@
 
 > A reusable, open-source **iOS clean-architecture starter template** — SwiftUI, Swift 6, iOS 17+.
 
+![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg)
+![Platform](https://img.shields.io/badge/platform-iOS%2017%2B-blue.svg)
+![Xcode](https://img.shields.io/badge/Xcode-16%2B-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+
 SwiftStarterKit is **not a product app**. It is a base you clone to start a new app: all the plumbing (layered architecture, protocol-based dependency injection, SwiftData persistence, a swappable fake network layer, type-safe navigation, a design system, testing, and CI) is wired up, and a single small sample feature — **Tasks** — proves the template works end to end through every layer.
 
-To start a real app: clone it, rename it, delete the sample `Tasks`/`TaskDetail`/`CreateTask` feature folders, and build on top of the architecture that remains. (`docs/TEMPLATE_USAGE.md` documents the exact steps — added in Phase 6.)
+To start a real app: clone it, rename it, delete the sample Tasks feature, and build on top of the architecture that remains. See **[docs/TEMPLATE_USAGE.md](docs/TEMPLATE_USAGE.md)** for the exact rename-and-remove steps.
 
 ---
 
@@ -105,10 +110,10 @@ open SwiftStarterKit.xcodeproj
 Select an iOS 17+ simulator (or device) and run. Or from the command line:
 
 ```bash
-xcodebuild build -scheme SwiftStarterKit -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild build -scheme SwiftStarterKit -destination 'platform=iOS Simulator,name=iPhone 16'
 ```
 
-The app runs fully offline; demo data is seeded locally (from Phase 2 onward).
+The app runs fully offline; demo data is seeded locally on first launch. (Any installed iOS 17+ simulator works — `iPhone 16` is just an example.)
 
 ## Persistence: SwiftData → Core Data note
 
@@ -131,18 +136,20 @@ Swift Testing with protocol-based fakes. The suite (**33 tests across 9 suites**
 Run the tests in Xcode with **Cmd+U**, or from the command line:
 
 ```bash
-xcodebuild test -scheme SwiftStarterKit -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild test -scheme SwiftStarterKit -destination 'platform=iOS Simulator,name=iPhone 16'
 ```
 
 ## Documentation
 
-Learning-oriented docs live in [`docs/`](docs/): a `PHASE_X_SUMMARY.md` per phase, plus `ARCHITECTURE.md`, `TESTING.md`, `TEMPLATE_USAGE.md`, `LEARNING_NOTES.md`, and `INTERVIEW_NOTES.md` (finalized in Phase 6).
+Learning-oriented docs live in [`docs/`](docs/):
 
-- [Phase 1 Summary](docs/PHASE_1_SUMMARY.md)
-- [Phase 2 Summary](docs/PHASE_2_SUMMARY.md)
-- [Phase 3 Summary](docs/PHASE_3_SUMMARY.md)
-- [Phase 4 Summary](docs/PHASE_4_SUMMARY.md)
-- [Phase 5 Summary](docs/PHASE_5_SUMMARY.md)
+- **[Architecture](docs/ARCHITECTURE.md)** — layers, dependency rule, data flow, concurrency model.
+- **[Template Usage](docs/TEMPLATE_USAGE.md)** — how to rename the app and remove the sample feature.
+- **[Testing](docs/TESTING.md)** — strategy, the test target, and how to run the suite.
+- **[Learning Notes](docs/LEARNING_NOTES.md)** — every iOS/Swift concept the template demonstrates.
+- **[Interview Notes](docs/INTERVIEW_NOTES.md)** — Q&A about the design decisions.
+- **[Roadmap](docs/ROADMAP.md)** — where the template could go next.
+- Per-phase build logs: [1](docs/PHASE_1_SUMMARY.md) · [2](docs/PHASE_2_SUMMARY.md) · [3](docs/PHASE_3_SUMMARY.md) · [4](docs/PHASE_4_SUMMARY.md) · [5](docs/PHASE_5_SUMMARY.md)
 
 ## Build Status (by phase)
 
@@ -151,8 +158,14 @@ Learning-oriented docs live in [`docs/`](docs/): a `PHASE_X_SUMMARY.md` per phas
 - [x] **Phase 3 — Tasks feature (list):** `TasksViewModel` + `TasksState`, list with completion toggle, pull-to-refresh, swipe-to-delete, and loading/empty/error states; observes the store and seeds on first launch.
 - [x] **Phase 4 — Create/Edit + Detail:** task detail screen, a validated create/edit form (reused for both modes), delete-with-confirmation, and `+`/row/edit navigation & sheet wiring.
 - [x] **Phase 5 — Settings:** appearance picker driving `preferredColorScheme` app-wide, "Reset demo data" (re-seed) with confirmation, and an About section; settings persist immediately.
-- [ ] Phase 6 — Documentation & CI
+- [x] **Phase 6 — Documentation & CI:** architecture/testing/usage/learning/interview/roadmap docs, GitHub issue+PR templates, and a build+test CI workflow.
+
+## Contributing
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md). For security reports, see [SECURITY.md](SECURITY.md).
+CI (`.github/workflows/ios-ci.yml`) builds and tests on every push and pull request.
 
 ## License
 
-MIT (added in Phase 6).
+[MIT](LICENSE) © 2026 BitFuse.

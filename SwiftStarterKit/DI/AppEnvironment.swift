@@ -10,9 +10,9 @@ import Observation
 
 /// Composition root — the single place that constructs and wires the app's dependencies
 /// and hands features the collaborators they need. Features receive it through the
-/// SwiftUI environment and use it to build their view models, so no view knows how a
-/// dependency is created. Swapping a fake service for a real one is a one-line change in
-/// `live()`.
+/// SwiftUI environment and use its `make…ViewModel()` factories, so no view knows how a
+/// dependency (or a use case) is created. Swapping a fake service for a real one is a
+/// one-line change in `live()`.
 @Observable
 final class AppEnvironment {
     let taskRepository: any TaskRepository
@@ -25,6 +25,20 @@ final class AppEnvironment {
         self.taskRepository = taskRepository
         self.settingsRepository = settingsRepository
     }
+
+    // MARK: - View-model factories
+
+    @MainActor
+    func makeTasksViewModel() -> TasksViewModel {
+        TasksViewModel(
+            observeTasks: ObserveTasksUseCase(repository: taskRepository),
+            seedTasks: SeedTasksUseCase(repository: taskRepository),
+            deleteTask: DeleteTaskUseCase(repository: taskRepository),
+            updateTask: UpdateTaskUseCase(repository: taskRepository)
+        )
+    }
+
+    // MARK: - Compositions
 
     /// The composition used by the running app: on-disk SwiftData + the fake service.
     @MainActor

@@ -126,7 +126,7 @@ Because the app depends only on the `TaskRepository` protocol and domain models 
 
 ## Testing
 
-Swift Testing with protocol-based fakes. The suite (**19 tests across 5 suites**) covers the SwiftData store (in-memory container), the task and settings repositories, the use cases (via a protocol fake), and the mappers. View-model tests are added alongside each feature.
+Swift Testing with protocol-based fakes. The suite (**24 tests across 6 suites**) covers the SwiftData store (in-memory container), the task and settings repositories, the use cases (via a protocol fake), the mappers, and the `TasksViewModel` state transitions. More view-model tests are added alongside each feature.
 
 Run the tests in Xcode with **Cmd+U**, or from the command line:
 
@@ -140,12 +140,13 @@ Learning-oriented docs live in [`docs/`](docs/): a `PHASE_X_SUMMARY.md` per phas
 
 - [Phase 1 Summary](docs/PHASE_1_SUMMARY.md)
 - [Phase 2 Summary](docs/PHASE_2_SUMMARY.md)
+- [Phase 3 Summary](docs/PHASE_3_SUMMARY.md)
 
 ## Build Status (by phase)
 
 - [x] **Phase 1 — Foundation:** project config, folder structure, design system, DI, navigation, TabView shell.
 - [x] **Phase 2 — Core data layer + repositories:** DTOs/domain/mappers, fake API, SwiftData store, repositories, use cases, DI wiring, and a 19-test suite.
-- [ ] Phase 3 — Tasks feature (list)
+- [x] **Phase 3 — Tasks feature (list):** `TasksViewModel` + `TasksState`, list with completion toggle, pull-to-refresh, swipe-to-delete, and loading/empty/error states; observes the store and seeds on first launch.
 - [ ] Phase 4 — Create/Edit + Detail
 - [ ] Phase 5 — Settings
 - [ ] Phase 6 — Documentation & CI

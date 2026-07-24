@@ -56,6 +56,15 @@ final class AppEnvironment {
         )
     }
 
+    @MainActor
+    func makeSettingsViewModel() -> SettingsViewModel {
+        SettingsViewModel(
+            observeSettings: ObserveSettingsUseCase(repository: settingsRepository),
+            updateTheme: UpdateThemeUseCase(repository: settingsRepository),
+            resetDemoData: ResetDemoDataUseCase(repository: taskRepository)
+        )
+    }
+
     // MARK: - Compositions
 
     /// The composition used by the running app: on-disk SwiftData + the fake service.

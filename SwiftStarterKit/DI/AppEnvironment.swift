@@ -38,6 +38,24 @@ final class AppEnvironment {
         )
     }
 
+    @MainActor
+    func makeTaskDetailViewModel(taskID: UUID) -> TaskDetailViewModel {
+        TaskDetailViewModel(
+            taskID: taskID,
+            observeTasks: ObserveTasksUseCase(repository: taskRepository),
+            deleteTask: DeleteTaskUseCase(repository: taskRepository)
+        )
+    }
+
+    @MainActor
+    func makeCreateTaskViewModel(editing task: TaskItem? = nil) -> CreateTaskViewModel {
+        CreateTaskViewModel(
+            editing: task,
+            addTask: AddTaskUseCase(repository: taskRepository),
+            updateTask: UpdateTaskUseCase(repository: taskRepository)
+        )
+    }
+
     // MARK: - Compositions
 
     /// The composition used by the running app: on-disk SwiftData + the fake service.

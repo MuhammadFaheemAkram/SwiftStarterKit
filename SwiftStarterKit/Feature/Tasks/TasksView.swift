@@ -8,12 +8,14 @@
 import SwiftUI
 
 /// The Tasks list screen. It renders whichever `TasksState` the view model publishes and
-/// forwards user intents (toggle, delete, refresh) back to it. The view model is built
-/// from the environment's composition root and lives for the screen's lifetime.
+/// forwards user intents (toggle, delete, refresh) back to it. A `+` button presents the
+/// create sheet; tapping a row pushes the detail screen. The view model is built from the
+/// environment's composition root and lives for the screen's lifetime.
 struct TasksView: View {
     @Environment(AppEnvironment.self) private var environment
     @State private var viewModel: TasksViewModel?
     @State private var router = Router()
+    @State private var isCreating = false
 
     var body: some View {
         NavigationStack(path: $router.path) {
@@ -25,17 +27,23 @@ struct TasksView: View {
                 }
             }
             .navigationTitle("Tasks")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        isCreating = true
+                    } label: {
+                        Label("Add Task", systemImage: "plus")
+                    }
+                }
+            }
             .navigationDestination(for: Route.self) { route in
                 switch route {
-                case .taskDetail:
-                    EmptyStateView(
-                        systemImage: "doc.text",
-                        title: "Task Detail",
-                        message: "The detail screen is implemented in Phase 4."
-                    )
-                    .navigationTitle("Detail")
-                    .navigationBarTitleDisplayMode(.inline)
+                case .taskDetail(let id):
+                    TaskDetailView(viewModel: environment.makeTaskDetailViewModel(taskID: id))
                 }
+            }
+            .sheet(isPresented: $isCreating) {
+                CreateTaskView(viewModel: environment.makeCreateTaskViewModel())
             }
         }
         .task {
@@ -57,7 +65,7 @@ struct TasksView: View {
                     EmptyStateView(
                         systemImage: "checklist",
                         title: "No Tasks Yet",
-                        message: "Pull down to restore the sample tasks."
+                        message: "Tap + to add a task, or pull down to restore the samples."
                     )
                 }
 
